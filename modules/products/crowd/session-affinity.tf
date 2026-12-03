@@ -21,6 +21,6 @@ resource "kubectl_manifest" "session_affinity" {
             name: ATLROUTE_${upper(local.product_name)}
             ttl: 10h
             attributes:
-              Path: "${local.domain_supplied ? "/" : "/${local.product_name}"}"
+              Path: "/"
   YAML
 }
