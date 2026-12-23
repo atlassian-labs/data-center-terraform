@@ -36,7 +36,7 @@ jobs:
           terraform -version
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v10
+        uses: golangci/golangci-lint-action@v9
         with:
           # Pin golangci-lint v2: it must be built with a Go at least as new as go.mod's go line.
           version: v2.16.0
