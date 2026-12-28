@@ -164,7 +164,9 @@ func cloneRepo(t *testing.T, host string) {
 	sshKey, _ := os.ReadFile(sshKeyPath)
 	publicKey, keyError := ssh.NewPublicKeys("git", sshKey, "")
 	assert.Nil(t, keyError)
-	cloneUrl := fmt.Sprintf("git@%s:7999/bbssh/bitbucket-ssh-test-repo.git", host)
+	// Use the ssh:// form: in scp-style "git@host:7999/path", 7999 is part of the path, so
+	// current go-git (like git) dials port 22. go-git <= v5.4.2 treated it as the port.
+	cloneUrl := fmt.Sprintf("ssh://git@%s:7999/bbssh/bitbucket-ssh-test-repo.git", host)
 
 	_, err := git.PlainClone("/tmp/cloned", false, &git.CloneOptions{
 		URL:      cloneUrl,
