@@ -21,9 +21,9 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Setup Go environment
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v7
         with:
-          go-version: '1.24'
+          go-version-file: go.mod
 
       - name: Install the latest Terraform
         run: |
@@ -36,20 +36,19 @@ jobs:
           terraform -version
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v2
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: latest
+          # Pin golangci-lint v2: it must be built with a Go at least as new as go.mod's go line.
+          version: v2.16.0
           args: --timeout 3m0s
           working-directory: test/
-          # Optional: if set to true then the action will use pre-installed Go.
-          skip-go-installation: true
 
       - name: Setup dependencies
         working-directory: test/
         run: go get -v -t -d ./... && go mod tidy
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@master
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-region: us-east-1
           role-to-assume: ${{ secrets.AWS_IAM_ROLE }}

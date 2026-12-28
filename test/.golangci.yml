@@ -1,0 +1,11 @@
+version: "2"
+
+linters:
+  exclusions:
+    # Keep golangci-lint v1's default exclusions (e.g. unchecked `defer resp.Body.Close()`),
+    # which v2 no longer applies unless they are listed here.
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
